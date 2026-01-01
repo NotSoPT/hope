@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="container">
+
+  <!-- STEP 1 -->
+  <div class="step active" id="step-1">
+    <h1>✨It's been a while, </h1>
+    <p>Isn't it</p>
+    <button onclick="nextStep()">Continue</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step" id="step-2">
+    <h1 id="typing"></h1>
+    <p class="soft">Never knew this was a thing…</p>
+    <button onclick="nextStep()">Next</button>
+  </div>
+  <!-- STEP 3 -->
+  <div class="step" id="step-3">
+    <h1>🎂 Today is special</h1>
+    <p>Because someone Beautiful was Born</p>
+    <button onclick="nextStep()">Reveal</button>
+  </div>
+
+  <!-- STEP 4 : GATE CARD -->
+  <div class="step" id="step-4">
+    <div class="gate-wrapper">
+      <div class="gate-card" onclick="openCard()">
+
+        <div class="gate left-gate">💌</div>
+        <div class="gate right-gate">💌</div>
+
+        <div class="gate-inside">
+          <div class="heart">❤️</div>
+
+          <div class="photo-frame">
+            <img src="photo.jpg" alt="Her Photo">
+          </div>
+
+          <p class="inside-text hidden">You are not just special…</p>
+          <p class="inside-text hidden">You are rare, Beautiful,</p>
+          <p class="inside-text hidden">and honestly, Precious 🌹</p>
+
+          <button class="continue-btn hidden" onclick="finalSurprise()">Continue ✨</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step" id="step-5">
+    <h1>💖 From My Heart</h1>
+    <div class="cake-section">
+      <div class="cake" onclick="lightCandles()" style="cursor:pointer;">
+        <div class="cake-base tier3"></div>
+        <div class="cake-base tier2"></div>
+        <div class="cake-base tier1"></div>
+        <div class="candles">
+          <div class="candle"><div class="flame hidden"></div></div>
+          <div class="candle"><div class="flame hidden"></div></div>
+          <div class="candle"><div class="flame hidden"></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="tap-instruction">tap on the cake</p>
+    <p class="final-message hidden">
+      No matter where life takes us,<br><br>
+      I hope you always remember this moment.<br>
+      Even though i only had made it in few hours, hope you likes it,
+      i only had this pic of you, which is precious to me,
+      even though many things had happened, i still prayed for you,
+      i just wanted to make you happy always, and want you to keep smiling 
+      You need to be appreciated, admired,<br>
+      and loved more than words can say.<br><br>
+      Happy Birthday my miss, and also my precious senu🌸
+    </p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

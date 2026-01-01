@@ -1,0 +1,308 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(-45deg, #0b0018, #000, #2b004f, #000);
+  background-size: 400% 400%;
+  animation: bgMove 14s ease infinite;
+  color: white;
+  overflow: hidden;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step {
+  display: none;
+  text-align: center;
+  max-width: 500px;
+  padding: 20px;
+}
+
+.step.active {
+  display: block;
+}
+
+h1 { font-size: 2.4rem; }
+p { line-height: 1.6; opacity: 0.9; }
+
+.soft { opacity: 0.75; }
+
+button {
+  margin-top: 30px;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff0080, #7928ca);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255,0,200,0.6);
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  width: 0%;
+  background: linear-gradient(90deg, #ff0080, #00ffff);
+}
+
+/* GATE CARD */
+.gate-wrapper { perspective: 1600px; }
+
+.gate-card {
+  width: 320px;
+  height: 440px;
+  position: relative;
+  cursor: pointer;
+}
+
+.gate {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  top: 0;
+  background: linear-gradient(135deg, #ff4da6, #7928ca);
+  box-shadow: 0 0 40px rgba(255,0,150,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: transform 1.4s ease;
+  z-index: 3;
+}
+
+.left-gate {
+  left: 0;
+  border-radius: 24px 0 0 24px;
+  transform-origin: left;
+}
+
+.right-gate {
+  right: 0;
+  border-radius: 0 24px 24px 0;
+  transform-origin: right;
+}
+
+.gate-card.open .left-gate { transform: rotateY(-110deg); }
+.gate-card.open .right-gate { transform: rotateY(110deg); }
+
+.gate-inside {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, #2b004f, #0b0018);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* HEART */
+.heart {
+  font-size: 42px;
+  animation: beat 1.3s infinite;
+  filter: drop-shadow(0 0 15px rgba(255,0,0,0.8));
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+/* PHOTO FRAME */
+.photo-frame {
+  width: 190px;
+  height: 190px;
+  padding: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  box-shadow: 0 0 35px rgba(255,105,180,0.9);
+  margin: 10px 0;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid white;
+}
+
+.photo-frame::before,
+.photo-frame::after {
+  content: "🌸";
+  position: absolute;
+  font-size: 26px;
+}
+
+.photo-frame::before { top: -14px; left: -14px; }
+.photo-frame::after { bottom: -14px; right: -14px; }
+
+.hidden { opacity: 0; }
+
+/* ROSE PETALS */
+.petal {
+  position: fixed;
+  top: -40px;
+  font-size: 22px;
+  animation: fall 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* CAKE SECTION */
+.cake-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.cake {
+  position: relative;
+  width: 180px;
+  height: 150px;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.cake:hover {
+  box-shadow: 0 0 24px 6px #ff69b4cc;
+  transform: translateY(-4px) scale(1.03);
+}
+.cake-base.tier3 {
+     width: 180px;
+    height: 50px;
+    background: linear-gradient(180deg, #ff69b4 60%, #e75480 100%);
+    border-radius: 18px 18px 28px 28px / 16px 16px 32px 32px;
+    box-shadow: 0 10px 24px 4px #e7548033, 0 2px 0 #fff inset;
+    position: absolute;
+    bottom: -32px;
+    left: 11px;
+    z-index: 0;
+}
+.cake-base.tier2 {
+      width: 147px;
+    height: 40px;
+    background: linear-gradient(180deg, #ffb6c1 60%, #ff69b4 100%);
+    border-radius: 14px 14px 22px 22px / 12px 12px 24px 24px;
+    box-shadow: 0 6px 16px 2px #ffb6c133, 0 2px 0 #fff8 inset;
+    position: absolute;
+    bottom: 16px;
+    left: 28px;
+    z-index: 1;
+
+}
+.cake-base.tier1 {
+  width: 105px;
+    height: 30px;
+    background: linear-gradient(180deg, #fff8f8 60%, #ffe4e1 100%);
+    border-radius: 10px 10px 16px 16px / 8px 8px 18px 18px;
+    box-shadow: 0 4px 10px 1px #ffe4e133, 0 2px 0 #fff inset;
+    position: absolute;
+    bottom: 54px;
+    left: 51px;
+    z-index: 2;
+}
+.candles {
+  display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: absolute;
+    top: 36px;
+    left: 15px;
+    width: 100%;
+    z-index: 3;
+}
+.candle {
+  width: 12px;
+  height: 34px;
+  background: linear-gradient(90deg, #fff, #ffe4e1 80%);
+  border-radius: 6px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(255,182,193,0.2);
+  /* Candle always visible */
+  opacity: 1;
+  z-index: 4;
+}
+.flame {
+  width: 14px;
+  height: 18px;
+  background: radial-gradient(circle at 60% 40%, #ffec8b 60%, #ffb300 100%);
+  border-radius: 50% 50% 60% 60%;
+  position: absolute;
+  top: -16px;
+  left: -1px;
+  opacity: 1;
+  animation: flameFlicker 1.2s infinite;
+  box-shadow: 0 0 18px 6px #ffd70099;
+  /* Flame hidden by default, shown after click */
+}
+.flame.hidden {
+  display: none;
+}
+@keyframes flameFlicker {
+  0%,100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+  40% { transform: scaleY(1.15) scaleX(0.95); opacity: 0.95; }
+  60% { transform: scaleY(0.9) scaleX(1.1); opacity: 0.85; }
+  80% { transform: scaleY(1.1) scaleX(1); opacity: 1; }
+}
+.final-message {
+  margin-top: 30px;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  text-align: center;
+  transition: opacity 1s, transform 1s;
+  opacity: 1;
+  transform: translateY(0);
+}
+.final-message.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(30px);
+}
+
+/* TAP INSTRUCTION */
+.tap-instruction {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1rem;
+  opacity: 1;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  transform: translateY(0);
+}
+.tap-instruction.hidden {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
